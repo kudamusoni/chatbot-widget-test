@@ -1,0 +1,16 @@
+{
+  "environment": "local",
+  "embed_url": "http://localhost:5174/embed.js",
+  "api_url": "http://chatbot-api.local:8080",
+  "clients": {
+    "single": {
+      "name": "Single-location fixture",
+      "client_id": "00000000-0000-4000-8000-000000000001"
+    },
+    "multi": {
+      "name": "Multi-location fixture",
+      "client_id": "00000000-0000-4000-8000-000000000002"
+    }
+  },
+  "paths": ["/locations/stoke/", "/locations/cheshire/", "/salesrooms/macclesfield/", "/salesrooms/liverpool/", "/locations/unmatched/"]
+}

@@ -1,0 +1,16 @@
+{
+  "environment": "stage",
+  "embed_url": "https://widget-stage.zivo.one/embed.js",
+  "api_url": "https://api-stage.zivo.one",
+  "clients": {
+    "single": {
+      "name": "Staging single-location fixture",
+      "client_id": "00000000-0000-4000-8000-000000000001"
+    },
+    "multi": {
+      "name": "Staging multi-location fixture",
+      "client_id": "00000000-0000-4000-8000-000000000002"
+    }
+  },
+  "paths": ["/locations/stoke/", "/locations/cheshire/", "/salesrooms/macclesfield/", "/salesrooms/liverpool/", "/locations/unmatched/"]
+}

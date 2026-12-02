@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  --ink: #242d26;
+  --paper: #f8f5ed;
+  --line: #dcd6ca;
+  --green: #26392e;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid #886226; outline-offset: 4px; }
+
+.auction-header,
+.auction-footer {
+  padding: 1.1rem max(1.25rem, calc((100% - 72rem) / 2));
+  background: var(--green);
+  color: #fdf9ee;
+}
+
+.auction-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.auction-brand { font: 700 1.7rem Georgia, serif; text-decoration: none; }
+.saleroom-navigation, .auction-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.saleroom-navigation a, .auction-footer a { text-decoration: none; }
+.saleroom-navigation a:hover, .saleroom-navigation [aria-current="page"], .auction-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: .45rem;
+}
+
+.saleroom-main { width: min(72rem, calc(100% - 2.5rem)); margin: clamp(2rem, 5vw, 4rem) auto; }
+.saleroom-main > section + section { margin-top: 3rem; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; }
+h1 { font-size: clamp(2.45rem, 6.5vw, 5rem); font-weight: 400; margin: .35rem 0 1rem; }
+h2 { font-size: 1.65rem; margin: 0 0 .65rem; }
+h3 { font-size: 1.3rem; margin: 0 0 .35rem; }
+.saleroom-kicker { margin: 0; color: #6f512b; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.intro { max-width: 42rem; color: #4a5148; }
+.auction-hero, .lot-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.auction-hero img, .lot-detail img, .catalogue img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eae2d3;
+}
+.auction-button {
+  display: inline-block;
+  margin-top: .65rem;
+  padding: .75rem 1.15rem;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+}
+.auction-button:hover { background: #3c5144; }
+.text-link { font-weight: 650; text-underline-offset: .2em; }
+
+.saleroom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+  list-style: none;
+}
+.saleroom-grid > * { padding: 1.1rem; border: 1px solid var(--line); background: #fffdf8; }
+.catalogue > * { padding: 0; }
+.catalogue a { display: block; text-decoration: none; }
+.catalogue a:hover h3 { text-decoration: underline; }
+.lot-caption { padding: 1rem; }
+.lot-caption p { margin: 0; color: #51594d; }
+.estimate { font-weight: 650; }
+.auction-footer strong, .auction-footer nav { display: block; margin-bottom: .75rem; }
+.auction-footer nav a { display: inline-block; margin-right: 1rem; }
+.saleroom-route { margin: 0; color: #e2eadf; font-size: .875rem; overflow-wrap: anywhere; }
+
+@media (max-width: 44rem) {
+  .auction-hero, .lot-detail { grid-template-columns: minmax(0, 1fr); }
+}

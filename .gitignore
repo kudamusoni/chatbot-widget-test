@@ -1,1 +1,7 @@
 products.csv
+
+/__pycache__/
+/widget-test.local.json
+/widget-test.stage.json
+/node_modules/
+/dist-spa/

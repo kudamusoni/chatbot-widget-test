@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  background: #f4f6f8;
+  color: #172033;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 42rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  margin: 1.5rem 0 0;
+}
+
+p {
+  margin: .25rem 0 1.5rem;
+  color: #475569;
+}
+
+ul {
+  display: grid;
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #d7e0ec;
+  border-radius: .75rem;
+}
+
+a {
+  color: #214574;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #102b4f;
+}
+
+li a {
+  padding: .5rem .75rem;
+  border: 1px solid #d7e0ec;
+  border-radius: .5rem;
+}
+
+li a:hover {
+  background: #edf3fb;
+}
+
+.setup-current {
+  display: block;
+  color: #475569;
+  font-size: .875rem;
+}
+
+form {
+  display: grid;
+  gap: .65rem;
+  border: 1px solid #d7e0ec;
+  border-radius: .75rem;
+  padding: 1rem;
+  background: white;
+}
+
+form p { margin: 0; }
+form label { font-weight: 600; }
+
+form input,
+form button {
+  padding: .65rem;
+  font: inherit;
+  border: 1px solid #9ba9bb;
+  border-radius: .35rem;
+}
+
+form button {
+  justify-self: start;
+  background: #172033;
+  color: white;
+  cursor: pointer;
+}
+
+[role="alert"] { color: #a22020; }
