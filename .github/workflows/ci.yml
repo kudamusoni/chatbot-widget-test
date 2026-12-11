@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, env/stage]
   pull_request:
 
 jobs:
@@ -12,5 +12,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ensure index exists
         run: test -f index.html
-      - name: Ensure embed script exists
-        run: grep -q "dashboard-stage.zivo.one/widget/embed.js" index.html
+      - name: Validate environment-specific embed configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET="${{ github.base_ref || github.ref_name }}"
+          if [ "$TARGET" = "env/stage" ]; then
+            grep -q "dashboard-stage.zivo.one/widget/embed.js" index.html
+            grep -q "api-stage.zivo.one" index.html
+            grep -q "01a26079-945a-712e-8b16-47a3df904980" index.html
+            if grep -rqE "widget\.zivo\.one/embed\.js|https://api\.zivo\.one" --include="*.html" .; then
+              echo "Production endpoints must not appear on env/stage" >&2
+              exit 1
+            fi
+          else
+            grep -q "widget.zivo.one/embed.js" index.html
+            grep -q "https://api.zivo.one" index.html
+            grep -q "01a1643e-4a50-7363-9b69-8985ac06f188" index.html
+            if grep -rqE "dashboard-stage\.zivo\.one/widget/embed\.js|widget-stage\.zivo\.one/embed\.js|api-stage\.zivo\.one" --include="*.html" .; then
+              echo "Staging endpoints must not appear on main" >&2
+              exit 1
+            fi
+          fi
