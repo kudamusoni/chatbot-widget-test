@@ -1,0 +1,6 @@
+node_modules
+.git
+.gitignore
+__pycache__
+widget-test.local.json
+widget-test.stage.json
