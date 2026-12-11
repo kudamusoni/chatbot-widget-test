@@ -1,4 +1,5 @@
 node_modules
+dist-spa
 .git
 .gitignore
 __pycache__

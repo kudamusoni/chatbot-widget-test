@@ -1,13 +1,17 @@
 # syntax=docker/dockerfile:1
 
+FROM node:22-alpine AS build
+WORKDIR /site
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build:spa
+
 FROM caddy:2-alpine
 
-WORKDIR /srv
-
-# Copy static test-site files (index.html, assets, etc.)
-COPY . /srv
+COPY --from=build /site /srv
+COPY Caddyfile /etc/caddy/Caddyfile
 
 EXPOSE 80
-
-# Serve static files on port 80
-CMD ["caddy", "file-server", "--root", "/srv", "--listen", ":80"]
