@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choose a test client | Heritage Auctions</title>
+  <style>
+    :root { color-scheme: light; --ink: #242d26; --paper: #f8f5ed; --green: #26392e; --line: #dcd6ca; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    main { width: min(42rem, calc(100% - 2.5rem)); margin: 4rem auto; }
+    a { color: inherit; }
+    h1 { font-family: Georgia, serif; font-size: 2.5rem; line-height: 1.1; }
+    form { display: grid; gap: .75rem; margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--line); background: #fffdf8; }
+    label { font-weight: 650; }
+    input { padding: .75rem; border: 1px solid var(--line); font: inherit; }
+    button { width: fit-content; padding: .7rem 1rem; border: 0; background: var(--green); color: white; font: inherit; }
+    code { overflow-wrap: anywhere; }
+    .preset { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); background: #fffdf8; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">Back to test site</a>
+    <h1>Choose a test client</h1>
+    <p>Use a Client ID from <strong>Website Access</strong> in the staging Zivo workspace. The selection is kept in this browser.</p>
+    <form action="/" method="get">
+      <label for="client-id">Client ID</label>
+      <input
+        id="client-id"
+        name="client_id"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="00000000-0000-0000-0000-000000000000"
+        pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+        required
+      />
+      <button type="submit">Load client</button>
+    </form>
+    <div class="preset">
+      <strong>Staging Acceptance</strong><br />
+      <code>01a26079-945a-712e-8b16-47a3df904980</code><br />
+      <a href="/?client_id=01a26079-945a-712e-8b16-47a3df904980">Use this client</a>
+    </div>
+  </main>
+</body>
+</html>

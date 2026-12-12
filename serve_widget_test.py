@@ -75,6 +75,8 @@ class TestSiteHandler(SimpleHTTPRequestHandler):
                 slug = LOT_SLUGS[(index + offset) % len(LOT_SLUGS)]
                 spa_pages.add(f"{path.rstrip('/')}/{slug}/")
         pages.update({path: ROOT / "index.html" for path in spa_pages})
+        if location.path in {"/client.html", "/fixture-client.js"}:
+            return super().do_GET()
         if location.path == "/__fixture/salerooms.js":
             bundle = ROOT / "dist-spa" / "salerooms.js"
             if not bundle.is_file():
