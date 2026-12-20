@@ -11,7 +11,11 @@ RUN npm run build:spa
 
 FROM caddy:2-alpine
 
-COPY --from=build /site /srv
+COPY --from=build /site/*.html /srv/
+COPY --from=build /site/fixture-client.js /srv/
+COPY --from=build /site/assets /srv/assets
+COPY --from=build /site/items /srv/items
+COPY --from=build /site/dist-spa /srv/dist-spa
 COPY Caddyfile /etc/caddy/Caddyfile
 
 EXPOSE 80

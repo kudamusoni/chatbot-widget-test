@@ -5,3 +5,8 @@ dist-spa
 __pycache__
 widget-test.local.json
 widget-test.stage.json
+.github
+README.md
+products.csv
+widget-test.stage.example.json
+widget-test.local.example.json

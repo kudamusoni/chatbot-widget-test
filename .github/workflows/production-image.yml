@@ -1,8 +1,8 @@
-name: Build And Push Widget Test Site Image
+name: Build And Push Production Widget Test Site Image
 
 on:
   push:
-    branches: [env/stage]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -25,12 +25,14 @@ jobs:
         with:
           images: ghcr.io/kudamusoni/chatbot-widget-test
           tags: |
-            type=raw,value=env-stage
             type=sha,prefix=sha-
-      - uses: docker/build-push-action@v6
+      - id: build
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           platforms: linux/amd64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+      - name: Record immutable image digest
+        run: echo "image_digest=${{ steps.build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
